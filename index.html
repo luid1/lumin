@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voxel • preto & tom</title>
+  <!-- Font Awesome + Google Fonts (Clash Display + Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: rgb(213, 208, 200); /* COR BASE PRINCIPAL */
+      color: #1a1a1a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ===== NOVA PALETA (base rgb 213, 208, 200 + preto) ===== */
+    :root {
+      --base: rgb(213, 208, 200);        /* #d5d0c8 - tom principal quente */
+      --base-light: rgb(235, 230, 222);   /* tom mais claro da mesma família */
+      --base-dark: rgb(180, 175, 167);    /* tom mais escuro da mesma família */
+      --pure-black: #000000;               /* preto absoluto (destaque) */
+      --almost-black: #121212;              /* preto suave para textos */
+      --gray-deep: #2d2d2d;                 /* cinza muito escuro */
+      --gray-mid: #5a5a5a;                   /* cinza médio */
+      --white-off: #f5f5f5;                   /* off-white para contraste */
+      --border-color: rgba(0, 0, 0, 0.15);    /* bordas sutis */
+    }
+
+    /* ===== tipografia ===== */
+    h1, h2, h3, h4 {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--almost-black);
+    }
+
+    .section-title {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      position: relative;
+      display: inline-block;
+      font-weight: 700;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 120px;
+      height: 4px;
+      background: var(--pure-black);
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+    .section-title:hover:after {
+      width: 180px;
+    }
+    .section-sub {
+      font-size: 1.2rem;
+      color: var(--gray-deep);
+      margin-bottom: 3.5rem;
+      max-width: 700px;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* ===== header ===== */
+    header {
+      background-color: rgba(213, 208, 200, 0.92); /* base com transparência */
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      border-bottom: 2px solid var(--pure-black);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-mark {
+      width: 52px;
+      height: 52px;
+      background: var(--pure-black);
+      border-radius: 0; /* totalmente reto para contraste com o resto */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 2.2rem;
+      color: var(--base);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+      transition: all 0.3s;
+    }
+    .logo-mark:hover {
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.3);
+      transform: translate(-2px, -2px);
+    }
+    .logo-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pure-black);
+      line-height: 1.2;
+    }
+    .logo-text span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gray-deep);
+      letter-spacing: 1px;
+    }
+    nav ul {
+      display: flex;
+      gap: 2.8rem;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--almost-black);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      border-bottom-color: var(--pure-black);
+      color: var(--pure-black);
+    }
+
+    /* ===== hero ===== */
+    .hero {
+      padding: 5rem 0 4rem;
+      background: var(--base);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero:before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -150px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,0,0,0.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+    }
+    .hero-content h2 {
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1.8rem;
+      color: var(--almost-black);
+    }
+    .hero-content .highlight {
+      color: var(--pure-black);
+      background: rgba(0, 0, 0, 0.08);
+      padding: 0 8px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      color: var(--gray-deep);
+      margin-bottom: 2.5rem;
+      max-width: 90%;
+    }
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--pure-black);
+      color: var(--base);
+      font-weight: 600;
+      padding: 1rem 2.8rem;
+      border-radius: 0; /* bordas retas */
+      text-decoration: none;
+      border: 2px solid var(--pure-black);
+      transition: all 0.3s;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.2);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--pure-black);
+      border: 2px solid var(--pure-black);
+      box-shadow: none;
+    }
+    .btn:hover {
+      background: #1a1a1a;
+      border-color: #1a1a1a;
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.25);
+    }
+    .btn-outline:hover {
+      background: var(--pure-black);
+      color: var(--base);
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+    }
+    .hero-visual {
+      background: var(--base-light);
+      border-radius: 0; /* bordas retas */
+      padding: 2rem;
+      border: 2px solid var(--pure-black);
+      box-shadow: 20px 20px 0 var(--pure-black);
+      transition: 0.3s;
+    }
+    .hero-visual:hover {
+      box-shadow: 24px 24px 0 var(--almost-black);
+    }
+    .video-card {
+      width: 100%;
+      border-radius: 0;
+      overflow: hidden;
+      border: 2px solid var(--pure-black);
+      background: #000;
+      aspect-ratio: 16/9;
+      margin-bottom: 2rem;
+    }
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .stats-mini {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(0, 0, 0, 0.03);
+      padding: 1.2rem;
+      border: 1px solid var(--pure-black);
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--pure-black);
+      display: block;
+      line-height: 1;
+      font-family: 'Clash Display', sans-serif;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--gray-deep);
+      font-weight: 500;
+    }
+
+    /* ===== serviços ===== */
+    .services {
+      background: var(--base-light);
+      padding: 6rem 0;
+      border-top: 2px solid var(--pure-black);
+      border-bottom: 2px solid var(--pure-black);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    .service-card {
+      background: var(--base);
+      border: 2px solid var(--pure-black);
+      border-radius: 0;
+      padding: 2.8rem 2rem;
+      transition: all 0.3s;
+      box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
+      position: relative;
+    }
+    .service-card:hover {
+      transform: translate(-5px, -5px);
+      box-shadow: 18px 18px 0 rgba(0,0,0,0.25);
+    }
+    .service-icon {
+      font-size: 3.2rem;
+      background: var(--white-off);
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--pure-black);
+      margin-bottom: 2rem;
+      color: var(--pure-black);
+    }
+    .service-card h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--almost-black);
+    }
+    .service-card p {
+      color: var(--gray-deep);
+      margin-bottom: 1.8rem;
+      font-size: 1.1rem;
+    }
+    .feature-list {
+      list-style: none;
+    }
+    .feature-list li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      font-size: 1rem;
+      color: var(--gray-deep);
+    }
+    .feature-list i {
+      color: var(--pure-black);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    /* ===== portfólio ===== */
+    .portfolio {
+      background: var(--base);
+      padding: 6rem 0;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+      margin: 3rem 0 2rem;
+    }
+    .portfolio-item {
+      background: var(--base-light);
+      border: 2px solid var(--pure-black);
+      border-radius: 0;
+      overflow: hidden;
+      transition: 0.4s;
+      box-shadow: 12px 12px 0 rgba(0,0,0,0.2);
+    }
+    .portfolio-item:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 20px 20px 0 rgba(0,0,0,0.25);
+    }
+    .portfolio-media {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      border-bottom: 2px solid var(--pure-black);
+    }
+    .portfolio-media img, .portfolio-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s;
+    }
+    .portfolio-item:hover .portfolio-media img {
+      transform: scale(1.07);
+    }
+    .portfolio-caption {
+      padding: 2rem;
+    }
+    .portfolio-tags {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .tag {
+      background: var(--pure-black);
+      padding: 0.3rem 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--base);
+      border: 1px solid var(--pure-black);
+      letter-spacing: 0.5px;
+    }
+    .portfolio-caption h4 {
+      font-size: 2rem;
+      margin-bottom: 0.6rem;
+      color: var(--almost-black);
+    }
+    .portfolio-caption p {
+      color: var(--gray-deep);
+      font-size: 1.1rem;
+    }
+
+    /* ===== case em destaque ===== */
+    .featured-case {
+      background: var(--base-light);
+      border: 2px solid var(--pure-black);
+      padding: 3rem;
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      box-shadow: 16px 16px 0 var(--pure-black);
+    }
+    .featured-case video {
+      width: 100%;
+      border: 2px solid var(--pure-black);
+    }
+    .case-stats {
+      display: flex;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .big-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--pure-black);
+      line-height: 1;
+      font-family: 'Clash Display', sans-serif;
+    }
+
+    /* ===== depoimentos ===== */
+    .testimonials {
+      background: var(--base-light);
+      padding: 6rem 0;
+      border-top: 2px solid var(--pure-black);
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: var(--base);
+      border: 2px solid var(--pure-black);
+      border-radius: 0;
+      padding: 2.5rem;
+      box-shadow: 12px 12px 0 rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .testimonial-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 16px 16px 0 rgba(0,0,0,0.25);
+    }
+    .testimonial-card i {
+      font-size: 2.5rem;
+      color: var(--pure-black);
+      opacity: 0.3;
+      margin-bottom: 1.2rem;
+    }
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 2rem;
+      color: var(--gray-deep);
+      font-size: 1.1rem;
+    }
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .client img {
+      width: 56px;
+      height: 56px;
+      border-radius: 0;
+      border: 2px solid var(--pure-black);
+      object-fit: cover;
+    }
+    .client strong {
+      color: var(--almost-black);
+    }
+
+    /* ===== footer ===== */
+    footer {
+      background: var(--base);
+      border-top: 2px solid var(--pure-black);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 4rem;
+    }
+    .footer-col p {
+      color: var(--gray-deep);
+      max-width: 280px;
+    }
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+    .social-links a {
+      color: var(--pure-black);
+      background: var(--base-light);
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--pure-black);
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      background: var(--pure-black);
+      color: var(--base);
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+    }
+    .footer-links h4 {
+      margin-bottom: 1.5rem;
+      color: var(--pure-black);
+      font-size: 1.2rem;
+    }
+    .footer-links ul {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--gray-deep);
+      transition: 0.2s;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+    }
+    .footer-links a:hover {
+      color: var(--pure-black);
+      border-bottom-color: var(--pure-black);
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 2px solid var(--pure-black);
+      color: var(--gray-deep);
+      font-size: 0.95rem;
+    }
+
+    /* badge da paleta */
+    .palette-badge {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: var(--base-light);
+      border: 2px solid var(--pure-black);
+      padding: 0.6rem 1.6rem;
+      display: flex;
+      gap: 10px;
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+      z-index: 99;
+      font-size: 0.9rem;
+      align-items: center;
+      color: var(--almost-black);
+      font-weight: 600;
+    }
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--pure-black);
+    }
+    .dot-base { background: rgb(213, 208, 200); }
+    .dot-black { background: #000000; }
+
+    @media (max-width: 1000px) {
+      .hero-grid, .card-grid, .portfolio-grid, .testimonial-grid, .footer-grid, .featured-case {
+        grid-template-columns: 1fr;
+      }
+      .hero-content h2 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="logo-area">
+        <div class="logo-mark">V</div>
+        <div class="logo-text">
+          <h1>Voxel</h1>
+          <span>preto & tom</span>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#portfolio">Cases</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero com contraste preto/base -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h2><span class="highlight">preto no branco</span> <br>resultado que aparece</h2>
+          <p>Estratégia, criatividade e performance para marcas que querem se destacar.</p>
+          <div class="btn-group">
+            <a href="#" class="btn">Ver cases</a>
+            <a href="#" class="btn btn-outline">Falar com time</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="video-card">
+            <video autoplay loop muted playsinline>
+              <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="stats-mini">
+            <div class="stat-item"><span class="stat-number">+156%</span> <span class="stat-label">ROAS</span></div>
+            <div class="stat-item"><span class="stat-number">12</span> <span class="stat-label">anos</span></div>
+            <div class="stat-item"><span class="stat-number">240+</span> <span class="stat-label">projetos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- serviços -->
+    <section id="servicos" class="services">
+      <div class="container">
+        <h2 class="section-title">Serviços</h2>
+        <div class="section-sub">Soluções integradas com design e estratégia.</div>
+        <div class="card-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-chart-pie"></i></div>
+            <h3>Estratégia</h3>
+            <p>Planejamento, posicionamento e inteligência.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Brand strategy</li>
+              <li><i class="fas fa-check"></i> Pesquisas & insights</li>
+              <li><i class="fas fa-check"></i> Arquitetura de marca</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+            <h3>Criatividade</h3>
+            <p>Conteúdo, campanhas e narrativas.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Branded content</li>
+              <li><i class="fas fa-check"></i> Produção audiovisual</li>
+              <li><i class="fas fa-check"></i> Social & influência</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Performance</h3>
+            <p>Mídia paga, SEO e otimização.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Google/Meta Ads</li>
+              <li><i class="fas fa-check"></i> SEO & CRO</li>
+              <li><i class="fas fa-check"></i> Marketing automation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- portfólio -->
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2 class="section-title">Projetos</h2>
+        <div class="section-sub">Cases que mostram nosso trabalho.</div>
+
+        <div class="portfolio-grid">
+          <div class="portfolio-item">
+            <div class="portfolio-media">
+              <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1974&auto=format&fit=crop" alt="Farm" loading="lazy">
+            </div>
+            <div class="portfolio-caption">
+              <div class="portfolio-tags"><span class="tag">moda</span></div>
+              <h4>Farm</h4>
+              <p>Rebranding + campanha: +78% recall.</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-media">
+              <video autoplay loop muted playsinline>
+                <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="portfolio-caption">
+              <div class="portfolio-tags"><span class="tag">tech</span></div>
+              <h4>Nubank</h4>
+              <p>Aquisição: -34% CPA.</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-media">
+              <img src="https://images.unsplash.com/photo-1554224155-1696413565d3?q=80&w=2070&auto=format&fit=crop" alt="NotCo" loading="lazy">
+            </div>
+            <div class="portfolio-caption">
+              <div class="portfolio-tags"><span class="tag">alimentos</span></div>
+              <h4>NotCo</h4>
+              <p>PR: +120% share of voice.</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-media">
+              <video autoplay loop muted playsinline>
+                <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="portfolio-caption">
+              <div class="portfolio-tags"><span class="tag">varejo</span></div>
+              <h4>Renner</h4>
+              <p>CRM: +28% receita/cliente.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- featured case -->
+        <div class="featured-case">
+          <div>
+            <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">Nubank · aquisição</h3>
+            <p style="font-size: 1.2rem; color: var(--gray-deep); margin-bottom: 1.5rem;">250k contas em 60 dias.</p>
+            <div class="case-stats">
+              <div><span class="big-number">-34%</span> <span>CPA</span></div>
+              <div><span class="big-number">2.5x</span> <span>ROAS</span></div>
+            </div>
+            <a href="#" class="btn btn-outline" style="margin-top: 1rem;">Estudo completo</a>
+          </div>
+          <video autoplay loop muted playsinline>
+            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- depoimentos -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">Depoimentos</h2>
+        <div class="section-sub">O que nossos clientes falam.</div>
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Entregaram muito mais do que uma campanha.</p>
+            <div class="client">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1974&auto=format&fit=crop" alt="Cliente">
+              <div><strong>Rodrigo Alves</strong> <br> <span style="color: var(--gray-deep);">CMO, Farm</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Time brilhante, resultados impressionantes.</p>
+            <div class="client">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1974&auto=format&fit=crop" alt="Cliente">
+              <div><strong>Camila Santoro</strong> <br> <span style="color: var(--gray-deep);">Nubank</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <i class="fas fa-quote-left"></i>
+            <p>Entendem de construção de marca como ninguém.</p>
+            <div class="client">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" alt="Cliente">
+              <div><strong>Daniel Park</strong> <br> <span style="color: var(--gray-deep);">NotCo</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 style="font-size: 2.2rem; color: var(--pure-black); margin-bottom: 1rem;">Voxel</h3>
+          <p>Marketing com propósito e resultado.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-behance"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Serviços</h4>
+          <ul>
+            <li><a href="#">Estratégia</a></li>
+            <li><a href="#">Criatividade</a></li>
+            <li><a href="#">Performance</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#">Sobre</a></li>
+            <li><a href="#">Carreiras</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="#">ola@voxel.ag</a></li>
+            <li><a href="#">+55 11 98888.7777</a></li>
+            <li><a href="#">São Paulo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 Voxel — base rgb(213, 208, 200) + preto
+      </div>
+    </div>
+  </footer>
+
+  <!-- badge da paleta (nova combinação) -->
+  <div class="palette-badge">
+    <span class="color-dot dot-base"></span>
+    <span class="color-dot dot-black"></span>
+    <span style="margin-left: 6px;">rgb(213,208,200) + #000</span>
+  </div>
+</body>
+</html>
